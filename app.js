@@ -22,7 +22,8 @@ function pintarPausa() {
   const b = $("#btnPausa");
   if (actual === 0 || modoIndice) { b.style.visibility = "hidden"; return; }
   b.style.visibility = "visible";
-  b.textContent = fin ? "↻ Repetir" : pausado ? "▶ Seguir" : "⏸ Pausa";
+  b.textContent = fin ? "↻" : pausado ? "▶" : "⏸";
+  b.setAttribute("aria-label", fin ? "Repetir" : pausado ? "Seguir" : "Pausar");
   b.classList.toggle("en-pausa", pausado || fin);
   const l = $("#leyenda"); if (l) l.classList.toggle("hablando", !pausado && !fin && sonido);
 }
@@ -136,6 +137,7 @@ function alternarSonido() {
 /* ---------- Páginas ---------- */
 function render(dir = 1) {
   limpiar();
+  $("#app").classList.toggle("modo-libro", actual > 0);
   modoIndice = false; pausado = false; fin = false; animPausadas.clear();
   const cls = dir >= 0 ? "entra-der" : "entra-izq";
   if (actual === 0) {
@@ -162,6 +164,7 @@ function render(dir = 1) {
       </div>
       <div class="puntos" id="puntos">${pasos.map(() => "<i></i>").join("")}</div>
     </section>`;
+    $("#escena").onclick = alternarPausa;
     $(".fondo-b svg").setAttribute("preserveAspectRatio", "xMidYMid slice");
     $("#pasoPrev").onclick = () => irPaso(Math.max(0, paso - 1));
     $("#pasoNext").onclick = () => { if (paso < pasos.length - 1) irPaso(paso + 1); };
@@ -185,6 +188,7 @@ function ir(n) {
 
 function mostrarIndice() {
   limpiar();
+  $("#app").classList.remove("modo-libro");
   modoIndice = true;
   pagina.innerHTML = `<h2 class="entra-der">¿Qué quieres saber?</h2><div class="indice entra-der">` +
     PREGUNTAS.map((p, i) => `<button data-i="${i + 1}"><span>${p.emoji}</span>${p.pregunta}</button>`).join("") + `</div>`;

@@ -1,4 +1,4 @@
-const CACHE = "libro-porque-v13";
+const CACHE = "libro-porque-v14";
 importScripts("preguntas.js");
 const ARCHIVOS = ["./", "index.html", "styles.css", "animaciones.css", "app.js", "preguntas.js", "animaciones.js", "extras.js", "lib2.js", "anim2.css", "escenas2.js", "escenas3.js", "escenas4.js", "escenas5.js", "escenas6.js", "escenas7.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 const AUDIOS = PREGUNTAS.flatMap(q => Array.from({ length: q.pasos.length + 1 }, (_, i) => `audio/${q.id}-${i}.mp3`));

@@ -94,3 +94,26 @@ h2{font-size:clamp(24px,6.4vw,34px);color:#5a3fa8}
 @media (orientation:landscape) and (min-width:560px){
   #pagina section .escena{width:100%;height:100%;aspect-ratio:auto;justify-self:stretch;align-self:stretch}
 }
+
+/* ===== Modo libro: dibujo a pantalla completa, título pequeño arriba y subtítulos abajo ===== */
+#app.modo-libro{position:relative;max-width:none}
+#app.modo-libro #top{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(env(safe-area-inset-top) + 4px) 10px 6px;background:linear-gradient(rgba(10,8,30,.45),transparent)}
+#app.modo-libro #progreso{background:rgba(255,255,255,.35)}
+#app.modo-libro #contador{color:#fff}
+#app.modo-libro #pagina{position:absolute;inset:0;padding:0;overflow:hidden;display:block}
+#app.modo-libro #pagina section{position:absolute!important;inset:0;display:block!important;height:auto;gap:0}
+#app.modo-libro .escena{position:absolute;inset:0;width:auto;height:auto;margin:0;border-radius:0;box-shadow:none;aspect-ratio:auto;cursor:pointer}
+#app.modo-libro #pagina section>h2{display:block;position:absolute;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:86%;z-index:4;font-size:clamp(15px,4.2vw,21px);font-weight:800;padding:6px 16px;background:rgba(255,255,255,.9);border-radius:18px;color:#33276f;-webkit-text-fill-color:#33276f;-webkit-background-clip:border-box;background-clip:border-box;filter:none;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+#app.modo-libro .leyendas{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));padding:0 12px;z-index:4;display:block}
+#app.modo-libro .leyenda-p{min-height:0;background:rgba(15,10,45,.8);color:#fff;border:0;border-radius:18px;padding:10px 16px;font-size:clamp(20px,5.8vw,30px);line-height:1.3}
+#app.modo-libro .paso-btn,#app.modo-libro .puntos{display:none}
+#app.modo-libro #nav{padding:0;display:block}
+#app.modo-libro #btnPrev,#app.modo-libro #btnNext{position:absolute;top:42%;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.75);color:#d46a3d;font-size:16px;z-index:5;box-shadow:none;padding:0}
+#app.modo-libro #btnPrev{left:6px}#app.modo-libro #btnNext{right:6px}
+#app.modo-libro #btnPausa{position:absolute;z-index:5;right:10px;top:calc(52px + env(safe-area-inset-top));margin:0;flex:none;width:46px;height:46px;border-radius:50%;padding:0;font-size:20px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+@media (orientation:landscape) and (min-width:560px){
+  #app.modo-libro .leyenda-p{font-size:clamp(16px,5.6vh,28px);padding:6px 14px}
+  #app.modo-libro .leyendas{bottom:calc(6px + env(safe-area-inset-bottom))}
+  #app.modo-libro #pagina section>h2{top:calc(42px + env(safe-area-inset-top));font-size:clamp(13px,4.6vh,18px);padding:3px 14px}
+  #app.modo-libro #btnPausa{top:calc(42px + env(safe-area-inset-top))}
+}
