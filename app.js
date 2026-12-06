@@ -1,4 +1,4 @@
-const VERSION = "v22";
+const VERSION = "v24";
 const $ = s => document.querySelector(s);
 const pagina = $("#pagina");
 // Páginas: 0 = portada, 1..N = preguntas. El índice se abre con ☰.
@@ -177,6 +177,7 @@ function render(dir = 1) {
     </section>`;
     $("#escena").onclick = alternarPausa;
     $(".fondo-b svg").setAttribute("preserveAspectRatio", "xMidYMid slice");
+    try { $(".fondo-b svg").pauseAnimations(); } catch (e) {}
     ajustarEscena();
     $("#pasoPrev").onclick = () => irPaso(Math.max(0, paso - 1));
     $("#pasoNext").onclick = () => { if (paso < pasos.length - 1) irPaso(paso + 1); };
@@ -259,7 +260,8 @@ if ("serviceWorker" in navigator) {
 // Pantalla completa real (oculta barra de estado y de navegación) al primer toque
 function pantallaCompleta() {
   const e = document.documentElement;
-  if (document.fullscreenElement || !e.requestFullscreen) return;
+  if (window.__fs || document.fullscreenElement || !e.requestFullscreen) return;
+  window.__fs = true;
   e.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
 }
 document.addEventListener("click", pantallaCompleta);
