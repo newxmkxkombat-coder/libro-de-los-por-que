@@ -1,4 +1,4 @@
-const VERSION = "v21";
+const VERSION = "v22";
 const $ = s => document.querySelector(s);
 const pagina = $("#pagina");
 // Páginas: 0 = portada, 1..N = preguntas. El índice se abre con ☰.

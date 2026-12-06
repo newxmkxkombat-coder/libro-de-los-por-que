@@ -148,3 +148,7 @@ h2{font-size:clamp(24px,6.4vw,34px);color:#5a3fa8}
 }
 #app.modo-libro #top #contador,#app.modo-libro #top button{text-shadow:0 0 3px rgba(0,0,0,.7);filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}
 #app.modo-libro #top #contador{color:#fff}
+
+/* La pregunta ya sale como primer subtítulo: se oculta el título sobre el dibujo */
+#app.modo-libro #pagina section>h2{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);padding:0!important;opacity:0}
+#app.modo-libro #btnPausa{top:calc(52px + env(safe-area-inset-bottom,0px))}
