@@ -244,3 +244,12 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (habia && !window.__recargado) { window.__recargado = true; location.reload(); } });
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { r.update(); document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update(); }); }).catch(() => {});
 }
+
+// Pantalla completa real (oculta barra de estado y de navegación) al primer toque
+function pantallaCompleta() {
+  const e = document.documentElement;
+  if (document.fullscreenElement || !e.requestFullscreen) return;
+  e.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+}
+document.addEventListener("click", pantallaCompleta);
+document.addEventListener("touchend", pantallaCompleta);
