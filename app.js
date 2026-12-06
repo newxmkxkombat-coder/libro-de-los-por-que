@@ -1,4 +1,4 @@
-const VERSION = "v19";
+const VERSION = "v20";
 const $ = s => document.querySelector(s);
 const pagina = $("#pagina");
 // Páginas: 0 = portada, 1..N = preguntas. El índice se abre con ☰.
@@ -197,7 +197,7 @@ function ir(n) {
 // En horizontal el dibujo llena toda la pantalla (recorta un poco arriba/abajo); en vertical se ve completo
 function ajustarEscena() {
   const s = document.querySelector("#escena > svg");
-  if (s) s.setAttribute("preserveAspectRatio", innerWidth > innerHeight ? "xMidYMid slice" : "xMidYMid meet");
+  if (s) s.setAttribute("preserveAspectRatio", "xMidYMid meet");
 }
 addEventListener("resize", ajustarEscena);
 function mostrarIndice() {
