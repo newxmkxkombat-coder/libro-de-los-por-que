@@ -1,4 +1,4 @@
-const VERSION = "v20";
+const VERSION = "v21";
 const $ = s => document.querySelector(s);
 const pagina = $("#pagina");
 // Páginas: 0 = portada, 1..N = preguntas. El índice se abre con ☰.
@@ -152,6 +152,10 @@ function render(dir = 1) {
     </section>`;
     $("#actualizar").onclick = async () => {
       $("#actualizar").textContent = "Actualizando…";
+      try {
+        const arch = ["./", "index.html", "styles.css", "animaciones.css", "anim2.css", "app.js", "preguntas.js", "animaciones.js", "extras.js", "lib2.js", "escenas2.js", "escenas3.js", "escenas4.js", "escenas5.js", "escenas6.js", "escenas7.js", "sw.js", "manifest.webmanifest"];
+        await Promise.all(arch.map(f => fetch(f, { cache: "reload" }).catch(() => {})));
+      } catch (e) {}
       try { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
       location.reload();
     };
