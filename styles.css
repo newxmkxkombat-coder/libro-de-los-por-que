@@ -126,3 +126,14 @@ h2{font-size:clamp(24px,6.4vw,34px);color:#5a3fa8}
   #app.modo-libro .leyenda-p{font-size:clamp(14px,4.6vh,22px);padding:0}
   #app.modo-libro .leyendas{bottom:calc(4px + env(safe-area-inset-bottom))}
 }
+
+/* Que nada tape el dibujo: título y botones casi invisibles */
+#app.modo-libro #top{background:none}
+#app.modo-libro #pagina section>h2{background:transparent;box-shadow:none;border-radius:0;padding:0;color:#fff;-webkit-text-fill-color:#fff;font-size:clamp(14px,3.8vw,19px);text-shadow:0 0 3px #000,0 0 6px rgba(0,0,0,.8),1px 1px 0 #000,-1px -1px 0 #000;pointer-events:none;opacity:.92}
+#app.modo-libro #btnPausa{background:rgba(255,255,255,.25);color:#fff;box-shadow:none;width:38px;height:38px;font-size:16px}
+#app.modo-libro #btnPrev,#app.modo-libro #btnNext{background:rgba(255,255,255,.25);color:#fff;width:34px;height:34px}
+#app.modo-libro #top button{background:rgba(255,255,255,.3);box-shadow:none}
+@media (orientation:landscape) and (min-width:560px){
+  #app.modo-libro #pagina section>h2{font-size:clamp(13px,4.2vh,17px);padding:0}
+  #app.modo-libro .fondo-b{display:none}
+}

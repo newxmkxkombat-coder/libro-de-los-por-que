@@ -166,6 +166,7 @@ function render(dir = 1) {
     </section>`;
     $("#escena").onclick = alternarPausa;
     $(".fondo-b svg").setAttribute("preserveAspectRatio", "xMidYMid slice");
+    ajustarEscena();
     $("#pasoPrev").onclick = () => irPaso(Math.max(0, paso - 1));
     $("#pasoNext").onclick = () => { if (paso < pasos.length - 1) irPaso(paso + 1); };
   }
@@ -186,6 +187,12 @@ function ir(n) {
   render(dir);
 }
 
+// En horizontal el dibujo llena toda la pantalla (recorta un poco arriba/abajo); en vertical se ve completo
+function ajustarEscena() {
+  const s = document.querySelector("#escena > svg");
+  if (s) s.setAttribute("preserveAspectRatio", innerWidth > innerHeight ? "xMidYMid slice" : "xMidYMid meet");
+}
+addEventListener("resize", ajustarEscena);
 function mostrarIndice() {
   limpiar();
   $("#app").classList.remove("modo-libro");
