@@ -1,0 +1,201 @@
+/* Animaciones del libro. Cada escena tiene 3 etapas (1, 2, 3). El reproductor pone data-f="1|2|3" en .escena
+   según la frase que se está leyendo, y estos estilos muestran/animan lo que corresponde.
+   Nota: NO se respeta prefers-reduced-motion a propósito, porque las animaciones son el contenido del libro. */
+.tb{transform-box:fill-box;transform-origin:center}
+
+/* --- etapas --- */
+.ph1,.ph2,.ph3,.ph12,.ph13,.from2,.from3{opacity:0;transition:opacity .9s ease}
+.escena[data-f="1"] .ph1,.escena[data-f="1"] .ph12,.escena[data-f="1"] .ph13,
+.escena[data-f="2"] .ph2,.escena[data-f="2"] .ph12,.escena[data-f="2"] .from2,
+.escena[data-f="3"] .ph3,.escena[data-f="3"] .ph13,.escena[data-f="3"] .from2,.escena[data-f="3"] .from3{opacity:1}
+
+/* --- movimientos que se repiten --- */
+.titila{animation:titila 2s ease-in-out infinite}
+@keyframes titila{50%{opacity:.25}}
+.brilla{transform-box:fill-box;transform-origin:center;animation:brilla 2.4s ease-in-out infinite}
+@keyframes brilla{50%{transform:scale(1.12)}}
+.girar-rapido{animation:gira 10s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.dash-sol,.dash-luna{animation:dashFlow .8s linear infinite}
+@keyframes dashFlow{to{stroke-dashoffset:-20}}
+.olas{animation:olas 2.2s ease-in-out infinite alternate}
+@keyframes olas{to{transform:translateX(-10px)}}
+.latido{animation:latido 1.2s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.35)}}
+.deriva{animation:deriva 14s ease-in-out infinite alternate}
+@keyframes deriva{to{transform:translateX(26px)}}
+@keyframes dibuja{to{stroke-dashoffset:0}}
+
+/* 1 cielo */
+.cielo-azul{opacity:0;transition:opacity 3s ease}
+.escena[data-s="8"] .cielo-azul,.escena[data-s="9"] .cielo-azul{opacity:1}
+.rayo{stroke-dasharray:70;stroke-dashoffset:70}
+.escena[data-f="1"] .rayo{animation:dibuja 2.2s ease-out .4s forwards}
+.abanico{stroke-dasharray:140;stroke-dashoffset:140}
+.escena[data-f="2"] .abanico{animation:dibuja 1.8s ease-out forwards}
+.rebota{animation:rebota 1.5s ease-in-out infinite}
+@keyframes rebota{0%,100%{transform:translate(0,0)}25%{transform:translate(16px,-12px)}50%{transform:translate(-8px,14px)}75%{transform:translate(-16px,-6px)}}
+.onda{stroke-dasharray:400;stroke-dashoffset:400}
+.escena[data-f="2"] .onda{animation:dibuja 3s ease-out 1.5s forwards}
+
+/* 2 viento */
+.calor-suelo{opacity:0;transition:opacity 2.5s ease}
+.escena[data-f="1"] .calor-suelo,.escena[data-f="2"] .calor-suelo{opacity:.85}
+.escena[data-f="3"] .calor-suelo{opacity:.45}
+.ola-calor{animation:olaCalor 1.8s ease-out infinite}
+@keyframes olaCalor{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-38px);opacity:0}}
+.sube-flecha{animation:sube 2.4s ease-out infinite}
+@keyframes sube{0%{transform:translateY(24px);opacity:0}25%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.viento-der{animation:friaDer 3s ease-out infinite}
+@keyframes friaDer{0%{transform:translateX(120px);opacity:0}20%{opacity:1}100%{transform:translateX(-175px);opacity:0}}
+.giran{animation:gira 1.4s linear infinite}
+.vuela-hoja-der{animation:hojaDer 3.4s ease-in-out infinite}
+@keyframes hojaDer{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(230px,-25px) rotate(400deg);opacity:0}}
+.bote{animation:bote 2.4s ease-in-out infinite}
+@keyframes bote{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(3px) rotate(5deg)}}
+
+/* 3 luna: se resalta la capa de la que se habla */
+.lejos{animation:desliza 14s linear infinite}
+.medio{animation:desliza 7s linear infinite}
+.cerca{animation:desliza 3s linear infinite}
+@keyframes desliza{to{transform:translateX(-300px)}}
+.lejos,.medio,.cerca{transition:opacity 1.2s ease}
+.escena[data-f="1"] .lejos,.escena[data-f="1"] .medio{opacity:.3}
+.escena[data-f="2"] .cerca{opacity:.3}
+.camino{animation:camino .5s linear infinite}
+@keyframes camino{to{stroke-dashoffset:-36}}
+.camina{animation:salta .5s ease-in-out infinite}
+@keyframes salta{50%{transform:translateY(-4px)}}
+.pierna{animation:pierna .6s ease-in-out infinite alternate;transform-origin:50% 0}
+.pierna.b{animation-direction:alternate-reverse}
+@keyframes pierna{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.halo-luna{animation:halo 1.8s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.35);opacity:.15}}
+
+/* 4 mar */
+.rio-flujo{animation:rioFlujo .8s linear infinite}
+@keyframes rioFlujo{to{stroke-dashoffset:-16}}
+.gota-cae{animation:gotaCae 1.5s ease-in infinite}
+@keyframes gotaCae{0%{transform:translateY(-12px);opacity:0}25%{opacity:1}100%{transform:translateY(28px);opacity:0}}
+.evapora{animation:evapora 3s ease-in infinite}
+@keyframes evapora{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-95px);opacity:0}}
+.grano{animation:titila 2s ease-in-out infinite}
+.burbuja{animation:burbuja 4s ease-in infinite}
+@keyframes burbuja{0%{transform:translateY(10px) scale(.6);opacity:0}30%{opacity:.8}100%{transform:translateY(-40px) scale(1.2);opacity:0}}
+
+/* 5 nubes */
+.nube-g{transform:scale(.35);opacity:.5;transition:transform 10s ease,opacity 2s ease}
+.escena[data-f="1"] .nube-g{transform:scale(.55)}
+.escena[data-f="2"] .nube-g{transform:scale(1.15);opacity:1}
+.escena[data-f="3"] .nube-g{opacity:1;animation:nubeVacia 24s ease-in-out forwards}
+@keyframes nubeVacia{from{transform:scale(1.15)}to{transform:scale(.4)}}
+.nb{fill:#fff;transition:fill 8s ease}
+.escena[data-f="2"] .nb{fill:#8f9db3}
+.escena[data-f="3"] .nb{animation:nubeColor 24s ease-in-out forwards}
+@keyframes nubeColor{from{fill:#8f9db3}to{fill:#e7ecf5}}
+.cara-nube{opacity:0;transition:opacity 1.5s ease}
+.escena[data-f="2"] .cara-nube,.escena[data-f="3"] .cara-nube{opacity:1}
+.vapor{animation:vapor 2.4s ease-in infinite}
+@keyframes vapor{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-95px);opacity:0}}
+.lluvia{animation:lluvia 1s ease-in infinite}
+@keyframes lluvia{0%{transform:translateY(0);opacity:1}100%{transform:translateY(80px);opacity:0}}
+
+/* 6 noche: la Tierra gira poco a poco y la casita se ilumina de noche */
+.gira-tierra{transform-origin:185px 108px;transform:rotate(0deg)}
+.escena[data-f="1"] .gira-tierra{transform:rotate(-70deg);transition:transform 30s linear}
+.escena[data-f="2"] .gira-tierra{transform:rotate(-200deg);transition:transform 22s linear}
+.escena[data-f="3"] .gira-tierra{transform:rotate(-345deg);transition:transform 14s linear}
+.ventana{fill:#8fd0ff}
+.escena[data-f="2"] .ventana{fill:#ffe066;transition:fill 1.5s ease 6s}
+
+/* 7 ombligo */
+.cordon-flujo{animation:cordon .8s linear infinite}
+@keyframes cordon{to{stroke-dashoffset:14}}
+.tijeras{transform:translateY(-26px)}
+.escena[data-f="2"] .tijeras{animation:tijeras 4s ease-in-out 6s forwards}
+@keyframes tijeras{0%{transform:translateY(-26px) rotate(0)}60%{transform:translateY(12px) rotate(-14deg)}75%{transform:translateY(12px) rotate(8deg)}100%{transform:translateY(12px) rotate(0)}}
+.escena[data-f="2"] .corte-der{animation:corte 1.2s ease 8.6s forwards}
+@keyframes corte{to{opacity:0;transform:translate(10px,16px)}}
+.ombligo{animation:latido 1s ease-in-out infinite}
+.aro{animation:aro 1.4s ease-out infinite}
+@keyframes aro{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.7);opacity:0}}
+
+/* 8 bebés */
+.escena[data-f="1"] .mama{animation:mama 16s ease-in-out forwards}
+.escena[data-f="1"] .papa{animation:papa 16s ease-in-out forwards}
+@keyframes mama{0%,5%{transform:translateX(0);opacity:1}85%{transform:translateX(80px);opacity:1}86%,100%{transform:translateX(80px);opacity:0}}
+@keyframes papa{0%,5%{transform:translateX(0);opacity:1}85%{transform:translateX(-80px);opacity:1}86%,100%{transform:translateX(-80px);opacity:0}}
+.union{opacity:0}
+.escena[data-f="1"] .union{animation:union 16s ease forwards}
+@keyframes union{0%,85%{opacity:0;transform:scale(.3)}90%,100%{opacity:1;transform:scale(1.2)}}
+.chispa{opacity:0}
+.escena[data-f="1"] .chispa{animation:chispa 16s ease forwards}
+@keyframes chispa{0%,85%{opacity:0;transform:scale(.2)}89%{opacity:1;transform:scale(1.5)}96%,100%{opacity:0;transform:scale(1)}}
+.escena[data-f="2"] .semilla{animation:semilla 22s ease-in-out forwards}
+@keyframes semilla{0%{transform:scale(.6);opacity:1}65%{transform:scale(3);opacity:1}75%,100%{transform:scale(3.4);opacity:0}}
+.bebe-aparece{opacity:0}
+.escena[data-f="2"] .bebe-aparece{animation:bebeIn 22s ease-in-out forwards}
+@keyframes bebeIn{0%,60%{opacity:0;transform:scale(.4)}75%,100%{opacity:1;transform:scale(1)}}
+.salta-bebe{animation:saltaBebe 1s ease-in-out infinite alternate}
+@keyframes saltaBebe{to{transform:translateY(-16px)}}
+.flota-corazon{animation:flotaCor 2s ease-out infinite}
+@keyframes flotaCor{0%{transform:translateY(20px);opacity:0}30%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
+
+/* 9 sueños */
+.zzz{animation:zzz 2.4s ease-out infinite}
+@keyframes zzz{0%{transform:translate(0,8px);opacity:0}30%{opacity:1}100%{transform:translate(8px,-14px);opacity:0}}
+.halo-cerebro{animation:halo 1.4s ease-in-out infinite}
+.latido-cerebro{animation:latido 1.4s ease-in-out infinite}
+.sueno{opacity:0;animation:sueno 8s linear infinite}
+.sB{animation-delay:2s}.sC{animation-delay:4s}.sD{animation-delay:6s}
+@keyframes sueno{0%{opacity:0;transform:scale(.4)}4%,22%{opacity:1;transform:scale(1)}26%,100%{opacity:0;transform:scale(.4)}}
+
+/* --- dibujos por frase (extras.js) --- */
+.vv{opacity:0;pointer-events:none;transition:opacity .7s ease}
+.vv.on{opacity:1}
+.flota-m{animation:flotaM 3s ease-in-out infinite alternate}
+@keyframes flotaM{from{transform:translate(-5px,3px)}to{transform:translate(6px,-5px)}}
+.vv.on .arco{stroke-dasharray:100;stroke-dashoffset:100;animation:dibuja 1.8s ease-out forwards}
+.vv.on .abanico2{stroke-dasharray:160;stroke-dashoffset:160;animation:dibuja 1.2s ease-out forwards}
+.vv.on .rayo{stroke-dasharray:70;stroke-dashoffset:70;animation:dibuja 1.4s ease-out forwards}
+.ondaR{animation:olas 1.6s linear infinite alternate}
+.ondaB{animation:olas 0.7s linear infinite alternate}
+.pasa-recto{stroke-dasharray:14 10;animation:dashFlow .6s linear infinite}
+.irradia{animation:irradia 1.4s ease-out infinite}
+@keyframes irradia{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.fluye{stroke-dasharray:10 8;animation:dashFlow .7s linear infinite}
+.nivel{transform-box:fill-box;transform-origin:50% 100%}
+.vv.on .nivel{animation:nivel 3s ease-out both}
+@keyframes nivel{from{transform:scaleY(.1)}to{transform:scaleY(var(--n))}}
+.calienta-dot{fill:#4aa3ff}
+.vv.on .calienta-dot{animation:calienta 2.5s ease-in-out forwards}
+@keyframes calienta{to{fill:#ff6a3d}}
+.globo-sube{animation:globo 3.2s ease-in infinite}
+@keyframes globo{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
+.pulso-borde{transform-box:fill-box;transform-origin:center;animation:pulso 1.4s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(1.12);opacity:.5}}
+.vel{animation:vel .7s linear infinite}
+@keyframes vel{0%{transform:translateX(-20px);opacity:0}30%{opacity:1}100%{transform:translateX(150px);opacity:0}}
+.anillo{stroke-dasharray:1;stroke-dashoffset:1}
+.vv.on .anillo{animation:dibuja 6s linear forwards}
+.anillo{pathLength:1}
+.azucar{animation:azucar 2.4s ease-out infinite}
+@keyframes azucar{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.cubo{animation:cubo 2.6s ease-in infinite}
+@keyframes cubo{to{transform:scale(.1);opacity:0}}
+.une{animation:une 2.2s ease-in-out infinite alternate}
+@keyframes une{to{transform:translate(var(--dx),var(--dy))}}
+.gran{animation:latido 1.4s ease-in-out infinite}
+.gira-flip{animation:flip 3s ease-in-out infinite}
+@keyframes flip{50%{transform:rotate(180deg)}to{transform:rotate(360deg)}}
+.gira-lento2{animation:gira 12s linear infinite}
+.elefante{animation:elefante 2s ease-in-out infinite alternate}
+@keyframes elefante{to{transform:translateY(-8px)}}
+.ojo-mueve{animation:ojo .8s ease-in-out infinite alternate}
+@keyframes ojo{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.burb-n{animation:burbN 5s ease-in-out infinite}
+@keyframes burbN{0%{opacity:0;transform:translateY(12px)}20%,70%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.munon{animation:munon 2s ease-in-out forwards}
+@keyframes munon{to{transform:translateY(8px) rotate(30deg);opacity:0}}
+.rebota{animation:rebota 1.5s ease-in-out infinite}
+.escena[data-q="cielo"] .ph1,.escena[data-q="cielo"] .ph12,.escena[data-q="cielo"] .ph2,.escena[data-q="cielo"] .ph3{display:none}

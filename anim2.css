@@ -1,0 +1,118 @@
+/* Movimientos de las escenas nuevas. Los "a-pop/a-slide/a-grow/a-dibuja" se disparan cada vez que aparece su frase (.vv.on). */
+.a-float{animation:a2float 3s ease-in-out infinite}
+@keyframes a2float{50%{transform:translateY(-7px)}}
+.a-bounce{animation:a2bounce 1s ease-in-out infinite}
+@keyframes a2bounce{50%{transform:translateY(-14px)}}
+.a-spin{animation:gira 6s linear infinite}
+.a-spinr{animation:gira 2s linear infinite}
+.a-sway{animation:a2sway 2.6s ease-in-out infinite}
+@keyframes a2sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.a-pulse{animation:a2pulse 1.6s ease-in-out infinite}
+@keyframes a2pulse{50%{transform:scale(1.18)}}
+.a-fall{animation:a2fall 2s ease-in infinite}
+@keyframes a2fall{0%{transform:translateY(-14px);opacity:0}20%{opacity:1}100%{transform:translateY(70px);opacity:0}}
+.a-rise{animation:a2rise 3s ease-out infinite}
+@keyframes a2rise{0%{transform:translateY(16px);opacity:0}25%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.a-wig{animation:a2wig .5s ease-in-out infinite alternate}
+@keyframes a2wig{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.a-blink{animation:titila 1.4s ease-in-out infinite}
+.a-drift{animation:a2drift 6s ease-in-out infinite alternate}
+@keyframes a2drift{to{transform:translateX(34px)}}
+.a-driftl{animation:a2driftl 6s ease-in-out infinite alternate}
+@keyframes a2driftl{to{transform:translateX(-34px)}}
+.a-latido{animation:a2lat 1s ease-in-out infinite}
+@keyframes a2lat{0%,100%{transform:scale(1)}20%{transform:scale(1.28)}40%{transform:scale(1)}60%{transform:scale(1.18)}}
+.a-flujo{animation:dashFlow .7s linear infinite}
+.a-subeb{animation:a2sb 3s ease-out infinite}
+@keyframes a2sb{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+.a-caeb{animation:a2cb 1.2s ease-in infinite}
+@keyframes a2cb{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.a-tiembla{animation:a2tie .12s linear infinite alternate}
+@keyframes a2tie{from{transform:translate(-1.5px,0)}to{transform:translate(1.5px,1px)}}
+.a-quieto{}
+/* una sola vez, cuando aparece la frase */
+.vv.on .a-pop{animation:a2pop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes a2pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.vv.on .a-grow{animation:a2grow 2.4s ease-out both}
+@keyframes a2grow{from{transform:scale(.15)}to{transform:scale(1)}}
+.vv.on .a-slide{animation:a2sl 1.6s ease-out both}
+@keyframes a2sl{from{transform:translateX(-90px);opacity:0}to{transform:translateX(0);opacity:1}}
+.vv.on .a-slider{animation:a2sr 1.6s ease-out both}
+@keyframes a2sr{from{transform:translateX(90px);opacity:0}to{transform:translateX(0);opacity:1}}
+.vv.on .a-baja{animation:a2baja 1.8s ease-in both}
+@keyframes a2baja{from{transform:translateY(-110px);opacity:0}30%{opacity:1}to{transform:translateY(0)}}
+.vv.on .a-sube1{animation:a2sube1 2.6s ease-out both}
+@keyframes a2sube1{from{transform:translateY(60px);opacity:0}30%{opacity:1}to{transform:translateY(0)}}
+.vv.on .a-dibuja{stroke-dasharray:300;stroke-dashoffset:300;animation:dibuja 2s ease-out forwards}
+.vv.on .a-abre{animation:a2abre 1.2s ease-out both}
+@keyframes a2abre{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
+.vv.on .a-gira1{animation:a2g1 2.4s ease-in-out both}
+@keyframes a2g1{from{transform:rotate(-180deg);opacity:0}to{transform:rotate(0);opacity:1}}
+.a-nieve{animation:a2nie 5s linear infinite}
+@keyframes a2nie{0%{transform:translate(0,-20px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(16px,190px) rotate(200deg);opacity:.2}}
+.a-chispa{animation:a2chi 1.6s ease-in-out infinite}
+@keyframes a2chi{0%,60%,100%{opacity:.15}65%,75%{opacity:1}70%{opacity:.3}80%{opacity:1}}
+.a-ola circle{transform-box:fill-box;transform-origin:center;animation:a2ola 1.6s ease-out infinite}
+@keyframes a2ola{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.a-destello{animation:a2des 5s ease-out infinite;opacity:0}
+@keyframes a2des{0%{opacity:.9}6%{opacity:0}100%{opacity:0}}
+.a-une{animation:a2une 2.4s ease-in-out infinite alternate}
+@keyframes a2une{to{transform:translate(28px,56px)}}
+.a-uner{animation:a2uner 2.4s ease-in-out infinite alternate}
+@keyframes a2uner{to{transform:translate(-28px,56px)}}
+.a-sol-i{}
+.a-olas{animation:a2olas 3s ease-in-out infinite alternate}
+@keyframes a2olas{to{transform:translateX(-30px)}}
+.a-ola2{transform-box:fill-box;transform-origin:center;animation:a2ola2 2s ease-out infinite}
+@keyframes a2ola2{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
+.a-ola3{animation:a2ola3 1s ease-out infinite}
+@keyframes a2ola3{0%{transform:translateX(0);opacity:0}30%{opacity:1}100%{transform:translateX(26px);opacity:0}}
+.a-flotaO{animation:a2floto 3s ease-in-out infinite alternate}
+@keyframes a2floto{to{transform:translate(-16px,10px)}}
+[class^="a-"],[class*=" a-"]{transform-box:fill-box;transform-origin:center}
+.a-crece{animation:a2crece 4s ease-out both;transform-origin:50% 100%}
+.vv.on .a-crece{animation:a2crece 3s ease-out both}
+@keyframes a2crece{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
+.a-raiz{stroke-dasharray:200;stroke-dashoffset:200}
+.vv.on .a-raiz{animation:dibuja 2.5s ease-out forwards}
+.a-sacude{animation:a2sac 1.2s ease-in-out infinite}
+@keyframes a2sac{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-3deg)}75%{transform:translateX(3px) rotate(3deg)}}
+.a-sube-mar{animation:a2sm 6s ease-in-out infinite alternate}
+@keyframes a2sm{from{transform:translateY(34px)}to{transform:translateY(-6px)}}
+.a-lava{animation:a2lava 1.6s ease-out infinite}
+@keyframes a2lava{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx,0),-70px);opacity:0}}
+.a-ola-mov{animation:a2om 3s ease-in-out infinite alternate}
+@keyframes a2om{to{transform:translateX(-40px)}}
+.a-flujo-x{animation:a2fx 3s linear infinite}
+@keyframes a2fx{0%{transform:translateX(0);opacity:0}20%{opacity:1}100%{transform:translateX(100px);opacity:0}}
+.a-viento-x{animation:a2vx 2.4s ease-out infinite}
+@keyframes a2vx{0%{transform:translateX(-20px);opacity:0}30%{opacity:1}100%{transform:translateX(120px);opacity:0}}
+.a-ola-ancla{animation:a2oa 2.4s ease-in-out infinite}
+@keyframes a2oa{50%{transform:translateY(-14px)}}
+.a-marea-alta{transform:translateY(-30px)}
+.a-marea-baja{transform:translateY(40px)}
+.a-latido-r{animation:a2lat .5s ease-in-out infinite}
+.a-latido-s{animation:a2lat 2.4s ease-in-out infinite}
+.a-diaf{animation:a2diaf 3s ease-in-out infinite alternate}
+@keyframes a2diaf{from{transform:translateY(0)}to{transform:translateY(-22px)}}
+.a-cierra{animation:titila .5s ease-in-out infinite}
+.a-parpadeo{animation:a2parp 3s ease-in-out infinite;transform-origin:50% 0}
+@keyframes a2parp{0%,86%,100%{transform:scaleY(.05)}92%{transform:scaleY(1)}}
+.a-ancha{animation:a2ancha 2s ease-in-out infinite alternate}
+@keyframes a2ancha{from{transform:scaleX(.8)}to{transform:scaleX(1.06)}}
+.a-empuja{animation:a2emp 2.4s ease-in-out infinite alternate}
+@keyframes a2emp{to{transform:translateY(-34px)}}
+.a-cepilla{animation:a2cep .8s ease-in-out infinite alternate}
+@keyframes a2cep{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+.a-bat{transform-box:fill-box;transform-origin:0 50%;animation:a2bat 4s ease-in-out infinite alternate}
+@keyframes a2bat{from{transform:scaleX(1)}to{transform:scaleX(var(--n))}}
+.a-sway2{animation:a2sw2 3s ease-in-out infinite alternate}
+@keyframes a2sw2{from{transform:rotate(0)}to{transform:rotate(-55deg)}}
+.a-empuja2{animation:a2e2 1.4s ease-in-out infinite alternate}
+@keyframes a2e2{to{transform:translateX(-22px)}}
+.a-empuja3{animation:a2e3 1.4s ease-in-out infinite alternate}
+@keyframes a2e3{to{transform:translateX(22px)}}
+.a-hue{animation:a2hue 4s linear infinite}
+@keyframes a2hue{to{filter:hue-rotate(360deg)}}
+.a-bounce2{animation:a2b2 2.4s ease-in-out infinite}
+@keyframes a2b2{50%{transform:translateY(-70px)}}

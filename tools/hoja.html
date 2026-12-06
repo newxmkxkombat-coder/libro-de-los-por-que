@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../animaciones.css"><link rel="stylesheet" href="../anim2.css">
+<style>body{background:#fff8e8;margin:0;padding:6px}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.c{position:relative}.c b{position:absolute;left:4px;top:2px;background:#000a;color:#fff;font:700 12px sans-serif;padding:1px 6px;border-radius:8px;z-index:3}.c .escena{margin:0}</style>
+<div id="g"></div>
+<script src="../preguntas.js"></script><script src="../animaciones.js"></script><script src="../extras.js"></script><script src="../lib2.js"></script>
+<script src="../escenas2.js"></script><script src="../escenas3.js"></script><script src="../escenas4.js"></script><script src="../escenas5.js"></script><script src="../escenas6.js"></script><script src="../escenas7.js"></script>
+<script>
+function enRango(v,i){return v.split(",").some(r=>{const[a,b]=r.split("-"),lo=+a;return i>=lo&&i<=(r.includes("-")?(b===""?99:+b):lo)})}
+const id=new URLSearchParams(location.search).get("id"),p=PREGUNTAS.find(q=>q.id===id);
+const n=p.pasos.length+1,sel=(new URLSearchParams(location.search).get("s")||"").split(",").filter(Boolean).map(Number);
+for(let i=0;i<n;i++){if(sel.length&&!sel.includes(i))continue;const d=document.createElement("div");d.className="c";d.innerHTML=`<b>${i}</b><div class="escena" data-f="1" data-s="${i}" data-q="${id}">${ANIMACIONES[id]()}</div>`;
+d.querySelectorAll("[data-v]").forEach(e=>e.classList.toggle("on",enRango(e.dataset.v,i)));g.appendChild(d)}
+</script>
