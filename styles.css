@@ -117,3 +117,12 @@ h2{font-size:clamp(24px,6.4vw,34px);color:#5a3fa8}
   #app.modo-libro #pagina section>h2{top:calc(42px + env(safe-area-inset-top));font-size:clamp(13px,4.6vh,18px);padding:3px 14px}
   #app.modo-libro #btnPausa{top:calc(42px + env(safe-area-inset-top))}
 }
+
+/* Subtítulos suaves: sin caja gruesa, texto con contorno y sombra */
+#app.modo-libro .leyendas{bottom:calc(8px + env(safe-area-inset-bottom));padding:0 14px;pointer-events:none}
+#app.modo-libro .leyenda-p{background:transparent;border-radius:0;padding:0;text-align:center;font-weight:700;font-size:clamp(17px,4.8vw,26px);line-height:1.25;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 3px #000,0 0 6px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.7),1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+#app.modo-libro .leyendas::before{content:"";position:absolute;left:0;right:0;bottom:calc(-8px - env(safe-area-inset-bottom));height:150%;background:linear-gradient(transparent,rgba(10,8,30,.35));z-index:-1;pointer-events:none}
+@media (orientation:landscape) and (min-width:560px){
+  #app.modo-libro .leyenda-p{font-size:clamp(14px,4.6vh,22px);padding:0}
+  #app.modo-libro .leyendas{bottom:calc(4px + env(safe-area-inset-bottom))}
+}
