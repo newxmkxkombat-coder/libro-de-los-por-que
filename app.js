@@ -1,3 +1,4 @@
+const VERSION = "v19";
 const $ = s => document.querySelector(s);
 const pagina = $("#pagina");
 // Páginas: 0 = portada, 1..N = preguntas. El índice se abre con ☰.
@@ -147,7 +148,13 @@ function render(dir = 1) {
       <p>Descubre por qué pasan las cosas</p>
       <button class="btn-empezar" id="empezar">Empezar</button>
       <button class="btn-sonido-portada" id="sonidoPortada"></button>
+      <button class="btn-sonido-portada" id="actualizar">↻ Actualizar la app (versión ${VERSION})</button>
     </section>`;
+    $("#actualizar").onclick = async () => {
+      $("#actualizar").textContent = "Actualizando…";
+      try { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
+      location.reload();
+    };
     $("#empezar").onclick = () => ir(1);
     $("#sonidoPortada").onclick = alternarSonido;
   } else {
