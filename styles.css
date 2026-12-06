@@ -79,3 +79,5 @@ h2{font-size:clamp(24px,6.4vw,34px);color:#5a3fa8}
   #pagina section .escena{width:calc(100% + 16px);margin:0 -8px;border-radius:18px}
   #pagina section .leyenda-p{min-height:8.5em;font-size:clamp(20px,5.8vw,28px)}
 }
+#aviso{position:fixed;left:12px;right:12px;bottom:90px;z-index:9;background:#33276f;color:#fff;font-size:17px;font-weight:700;line-height:1.35;padding:14px 16px;border-radius:18px;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+#aviso.ver{opacity:1}

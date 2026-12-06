@@ -213,5 +213,18 @@ pagina.addEventListener("touchend", e => {
   x0 = null;
 }, { passive: true });
 
+/* Girar la pantalla: intenta fijar la otra orientación; si el celular no lo permite, explica qué hacer */
+function aviso(t) {
+  let d = $("#aviso"); if (!d) { d = document.createElement("div"); d.id = "aviso"; document.body.appendChild(d); }
+  d.textContent = t; d.classList.add("ver"); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove("ver"), 6000);
+}
+async function girar() {
+  const o = screen.orientation, horiz = innerWidth > innerHeight;
+  try { await o.lock(horiz ? "portrait" : "landscape"); }
+  catch (e) { aviso(horiz ? "Gira tu celular hacia arriba. Si no gira, activa la rotación automática en los ajustes rápidos." : "Gira tu celular de lado. Si no gira, activa la rotación automática en los ajustes rápidos."); }
+}
+$("#btnGirar").onclick = girar;
+try { screen.orientation.unlock(); } catch (e) {}
+
 render();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
