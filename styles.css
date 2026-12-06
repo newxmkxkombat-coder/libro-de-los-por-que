@@ -55,22 +55,23 @@ h2{font-size:clamp(24px,6.4vw,34px);color:#5a3fa8}
 #pagina section>h2{font-size:clamp(28px,8vw,40px);font-weight:900;line-height:1.15;padding:6px 4px;
  background:linear-gradient(90deg,#ff4d6d,#ff9f1c,#2fbf71,#2f7bff,#a14bd6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
  filter:drop-shadow(0 2px 0 rgba(255,255,255,.9)) drop-shadow(0 3px 2px rgba(90,63,168,.25))}
-/* Girar el celular: en horizontal la ilustración queda grande a la izquierda y el texto a la derecha */
+/* Girar el celular: ilustración lo más grande posible y el texto debajo */
 @media (orientation:landscape) and (min-width:560px){
   #app{max-width:none}
-  #top{padding:4px 14px}
-  #top button{width:36px;height:36px;font-size:18px}
-  #nav{padding:4px 18px 6px}
-  #nav button{width:64px;height:44px;font-size:22px}
-  #btnPausa{height:44px;font-size:18px}
-  #pagina{padding:2px 14px 4px}
+  #top{padding:2px 14px}
+  #top button{width:32px;height:32px;font-size:16px}
+  #progreso{height:8px}
+  #nav{padding:2px 18px 4px}
+  #nav button{width:64px;height:38px;font-size:20px}
+  #btnPausa{height:38px;font-size:17px}
+  #pagina{padding:2px 14px 2px}
   #pagina:has(.escena){overflow:hidden}
-  #pagina section:has(.escena){display:grid!important;flex:1;min-height:0;height:100%;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:14px;row-gap:6px}
-  #pagina section>h2{grid-column:1/-1;font-size:clamp(18px,5.2vh,32px);padding:0}
-  #pagina section .escena{grid-column:1;grid-row:2/4;height:100%;width:auto;max-width:100%;justify-self:center;align-self:center;aspect-ratio:300/218}
-  #pagina section .leyendas{grid-column:2;grid-row:2;min-height:0}
-  #pagina section .leyenda-p{min-height:0;font-size:clamp(16px,4.8vh,26px);padding:8px 10px}
-  #pagina section .puntos{grid-column:2;grid-row:3}
+  #pagina section:has(.escena){display:grid!important;flex:1;min-height:0;height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;row-gap:4px}
+  #pagina section>h2,#pagina section .puntos{display:none}
+  #pagina section .escena{grid-row:1;height:100%;width:auto;max-width:100%;margin:0;justify-self:center;align-self:center;aspect-ratio:300/218;border-radius:18px}
+  #pagina section .leyendas{grid-row:2;min-height:0}
+  #pagina section .leyenda-p{min-height:0;font-size:clamp(15px,5.2vh,26px);padding:4px 10px;border-width:2px}
+  .paso-btn{width:48px}
   .indice{grid-template-columns:repeat(3,1fr)}
   .portada{gap:8px}.portada .grande{font-size:60px}.portada h1{font-size:clamp(24px,7vh,40px)}.portada p{font-size:16px}
   .btn-empezar{padding:10px 30px;font-size:20px}
@@ -81,3 +82,15 @@ h2{font-size:clamp(24px,6.4vw,34px);color:#5a3fa8}
 }
 #aviso{position:fixed;left:12px;right:12px;bottom:90px;z-index:9;background:#33276f;color:#fff;font-size:17px;font-weight:700;line-height:1.35;padding:14px 16px;border-radius:18px;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
 #aviso.ver{opacity:1}
+
+/* La ilustración se adapta a cualquier pantalla: el dibujo se ve completo y el fondo difuminado rellena el resto */
+.escena{position:relative;aspect-ratio:auto}
+.escena .fondo-b{position:absolute;inset:-24px;filter:blur(18px) saturate(1.15);pointer-events:none}
+.escena>svg{position:absolute;inset:0}
+@media (orientation:portrait){
+  #pagina section:has(.escena){flex:1;min-height:0}
+  #pagina section .escena{flex:1;min-height:220px;height:auto}
+}
+@media (orientation:landscape) and (min-width:560px){
+  #pagina section .escena{width:100%;height:100%;aspect-ratio:auto;justify-self:stretch;align-self:stretch}
+}

@@ -39,12 +39,12 @@ function pintarSonido() {
 // Pausa o reanuda TODAS las animaciones de la escena (CSS, transiciones y SVG).
 function pausarAnim(on) {
   const e = escena(); if (!e) return;
-  const s = e.querySelector("svg");
+  const ss = [...e.querySelectorAll("svg")];
   if (on) {
-    s.pauseAnimations();
+    ss.forEach(s => s.pauseAnimations());
     e.getAnimations({ subtree: true }).forEach(a => { if (a.playState === "running") { a.pause(); animPausadas.add(a); } });
   } else {
-    s.unpauseAnimations();
+    ss.forEach(s => s.unpauseAnimations());
     animPausadas.forEach(a => { if (a.playState === "paused") a.play(); });
     animPausadas.clear();
   }
@@ -154,7 +154,7 @@ function render(dir = 1) {
     paso = 0;
     pagina.innerHTML = `<section class="${cls}" style="display:flex;flex-direction:column;gap:12px">
       <h2>${p.pregunta}</h2>
-      <div class="escena" id="escena" data-f="1" data-q="${p.id}">${ANIMACIONES[p.id]()}</div>
+      <div class="escena" id="escena" data-f="1" data-q="${p.id}"><div class="fondo-b">${ANIMACIONES[p.id]()}</div>${ANIMACIONES[p.id]()}</div>
       <div class="leyendas">
         <button class="paso-btn" id="pasoPrev" aria-label="Frase anterior">‹</button>
         <div class="leyenda-p" id="leyenda"></div>
@@ -162,6 +162,7 @@ function render(dir = 1) {
       </div>
       <div class="puntos" id="puntos">${pasos.map(() => "<i></i>").join("")}</div>
     </section>`;
+    $(".fondo-b svg").setAttribute("preserveAspectRatio", "xMidYMid slice");
     $("#pasoPrev").onclick = () => irPaso(Math.max(0, paso - 1));
     $("#pasoNext").onclick = () => { if (paso < pasos.length - 1) irPaso(paso + 1); };
   }
